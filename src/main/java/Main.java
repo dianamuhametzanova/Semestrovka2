@@ -3,9 +3,7 @@ import java.util.*;
 public class Main {
 
     public static void main(String[] args) {
-
         Random random = new Random();
-
         int[] data = new int[10000];
 
         for (int i = 0; i < data.length; i++) {
@@ -17,7 +15,6 @@ public class Main {
         long totalInsertTime = 0;
         long totalInsertOps = 0;
 
-        // INSERT
         for (int value : data) {
 
             tree.operations = 0;
@@ -32,7 +29,6 @@ public class Main {
             totalInsertOps += tree.operations;
         }
 
-        // SEARCH
         long totalSearchTime = 0;
         long totalSearchOps = 0;
 
@@ -52,7 +48,6 @@ public class Main {
             totalSearchOps += tree.operations;
         }
 
-        // DELETE
         long totalDeleteTime = 0;
         long totalDeleteOps = 0;
 

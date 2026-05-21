@@ -1,10 +1,8 @@
 public class SplayTree {
-
     private Node root;
-
     public long operations = 0;
 
-    // ================= ROTATIONS =================
+
 
     private void rotateLeft(Node x) {
         operations++;
@@ -62,10 +60,8 @@ public class SplayTree {
         x.parent = y;
     }
 
-    // ================= SPLAY =================
 
     private void splay(Node x) {
-
         while (x.parent != null) {
 
             // Zig
@@ -108,18 +104,12 @@ public class SplayTree {
         }
     }
 
-    // ================= INSERT =================
-
     public void insert(int key) {
-
         Node z = root;
         Node p = null;
-
         while (z != null) {
             operations++;
-
             p = z;
-
             if (key < z.key)
                 z = z.left;
             else
@@ -139,35 +129,24 @@ public class SplayTree {
         splay(z);
     }
 
-    // ================= SEARCH =================
-
     public Node search(int key) {
-
         Node z = root;
-
         while (z != null) {
             operations++;
-
             if (key == z.key) {
                 splay(z);
                 return z;
             }
-
             if (key < z.key)
                 z = z.left;
             else
                 z = z.right;
         }
-
         return null;
     }
 
-    // ================= DELETE =================
-
     public void delete(int key) {
-
         Node node = search(key);
-
         if (node == null)
             return;
 
@@ -194,7 +173,6 @@ public class SplayTree {
         }
 
         else if (node.right != null) {
-
             root = node.right;
             root.parent = null;
         }
